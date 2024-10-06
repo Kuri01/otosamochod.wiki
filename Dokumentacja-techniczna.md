@@ -1,4 +1,40 @@
-# 1. Wstęp
+# Dokumentacja projektu Otosamochód 🚗
+
+## Spis treści
+
+- [1. Wstęp](#1-wstęp-)
+- [2. Analiza i badania](#2-analiza-i-badania-)
+  - [2.1 Analiza rynku](#21-analiza-rynku)
+  - [2.2 Grupa docelowa](#22-grupa-docelowa)
+  - [2.3 Wymagania biznesowe](#23-wymagania-biznesowe)
+  - [2.4 Dodatkowe wnioski z analizy rynku](#24-dodatkowe-wnioski-z-analizy-rynku)
+- [3. MVP](#3-mvp-)
+- [4. Wymagania systemowe](#4-wymagania-systemowe-)
+  - [Wymagania funkcjonalne](#41-wymagania-funkcjonalne)
+  - [Wymagania niefunkcjonalne](#42-wymagania-niefunkcjonalne)
+- [5. Analiza funkcjonalna (Diagramy przypadków użycia)](#5-analiza-funkcjonalna-diagramy-przypadków-użycia-)
+  - [5.1 Diagram przypadków użycia](#51-diagram-przypadków-użycia)
+  - [5.2 Podsumowanie](#52-podsumowanie)
+- [6. Architektura techniczna](#6-architektura-techniczna-️)
+  - [6.1 Technologie użyte w projekcie](#61-technologie-użyte-w-projekcie)
+  - [6.2 Diagramy klas (Class Diagrams)](#62-diagramy-klas-class-diagrams)
+    - [6.2.1 Relacja między User a Listing](#621-relacja-między-user-a-listing)
+    - [6.2.2 Relacja między Listing a Vehicle](#622-relacja-między-listing-a-vehicle)
+    - [6.2.3 Relacje User z Message jako nadawca i odbiorca](#623-relacje-user-z-message-jako-nadawca-i-odbiorca)
+    - [6.2.4 Relacja między Message a Listing](#624-relacja-między-message-a-listing)
+  - [6.3 Diagram sekwencji (Sequence Diagram)](#63-diagramy-sekwencji-sequence-diagrams)
+    - [6.3.1 Rejestracja nowego użytkownika](#631-rejestracja-nowego-użytkownika)
+    - [6.3.2 Logowanie użytkownika](#632-logowanie-użytkownika)
+    - [6.3.3 Dodawanie nowego ogłoszenia](#633-dodawanie-nowego-ogłoszenia)
+    - [6.3.4 Wyszukiwanie i filtrowanie](#634-wyszukiwanie-i-filtrowanie)
+    - [6.3.5 Kontakt ze sprzedawcą](#635-kontakt-ze-sprzedawcą)
+    - [6.3.6 Edycja istniejącego ogłoszenia](#636-edycja-istniejącego-ogłoszenia)
+    - [6.3.7 Usuwanie ogłoszenia](#637-usuwanie-ogłoszenia)
+    - [6.3.8 Resetowanie hasła](#638-resetowanie-hasła)
+    - [6.3.9 Przeglądanie szczegółów ogłoszenia](#639-przeglądanie-szczegółów-ogłoszenia)
+  - [6.4 Podsumowanie wyboru technologii i struktury](#64-podsumowanie-wyboru-technologii-i-struktury)
+
+## 1. Wstęp 🚗
 
 Aplikacja **Otosamochód** ma na celu stworzenie darmowego marketplace’u, który umożliwi użytkownikom łatwe i szybkie kupno oraz sprzedaż samochodów. Naszym celem jest zapewnienie intuicyjnej i przejrzystej platformy, dostępnej zarówno dla osób prywatnych, jak i dealerów samochodowych. Dzięki przejrzystym opcjom wyszukiwania oraz filtrowania, użytkownicy będą mogli szybko znaleźć odpowiedni pojazd lub bezproblemowo wystawić ofertę sprzedaży.
 
@@ -34,9 +70,9 @@ Zespół projektowy składa się z czterech osób, z jasno zdefiniowanymi rolami
 </br>
 </br>
 
-## 2. Analiza i badania
+## 2. Analiza i badania 📈
 
-### Analiza rynku
+### 2.1 Analiza rynku
 
 Rynek sprzedaży pojazdów online w Polsce jest już dobrze rozwinięty, ale posiada kilka istotnych wad, które stwarzają przestrzeń do wprowadzenia nowych rozwiązań. Na podstawie obecnej sytuacji, możemy wyróżnić następujących konkurentów:
 
@@ -77,11 +113,11 @@ Allegro, podobnie jak OLX, jest wszechstronnym marketplace’em, ale sprzedaż p
 - Ograniczona popularność w kategorii samochodowej.
 - Brak dedykowanych narzędzi do prezentacji i sprzedaży samochodów.
 
-## Grupa docelowa
+## 2.2 Grupa docelowa
 
 Naszymi klientami będą osoby prywatne oraz firmy, które poszukują darmowego, łatwego w obsłudze miejsca do wystawiania swoich samochodów. W przeciwieństwie do płatnych portali, **Otosamochód** będzie oferować darmowe ogłoszenia, co przyciągnie użytkowników chcących zaoszczędzić na kosztach publikacji oferty. Dodatkowo, planujemy zapewnić prosty i intuicyjny interfejs, który ułatwi proces dodawania ogłoszeń zarówno osobom indywidualnym, jak i większym sprzedawcom.
 
-## Wymagania biznesowe
+## 2.3 Wymagania biznesowe
 
 Naszym głównym celem jest stworzenie darmowej platformy do sprzedaży samochodów, która będzie przyjazna zarówno dla użytkowników prywatnych, jak i dla firm. Serwis musi być:
 
@@ -95,18 +131,18 @@ Naszym głównym celem jest stworzenie darmowej platformy do sprzedaży samochod
 
 - **Funkcjonalny** – platforma musi oferować zaawansowane narzędzia do wyszukiwania i filtrowania ogłoszeń, które zapewnią użytkownikom łatwość w znajdowaniu interesujących ich pojazdów.
 
-## Dodatkowe wnioski z analizy rynku
+## 2.4 Dodatkowe wnioski z analizy rynku
 
 Na podstawie powyższej analizy możemy stwierdzić, że na rynku istnieje luka dla darmowej platformy sprzedaży samochodów, która będzie działać szybko, bez reklam i kosztów dla użytkowników. Skupiając się na optymalizacji szybkości oraz łatwości obsługi, mamy szansę przyciągnąć szeroką bazę użytkowników, zarówno indywidualnych sprzedawców, jak i małe oraz średnie firmy, które chcą zminimalizować koszty sprzedaży.
 
 </br>
 </br>
 
-## 3. MVP (Minimum Viable Product)
+## 3. MVP 🚀
 
 MVP (Minimum Viable Product) dla projektu **Otosamochód** ma na celu dostarczenie kluczowych funkcjonalności, które pozwolą użytkownikom na korzystanie z podstawowych możliwości platformy. Chcemy uruchomić pierwszą wersję aplikacji z minimalnym, ale funkcjonalnym zestawem funkcji, który spełni główne wymagania użytkowników i umożliwi wczesne testowanie rynku. Poniżej przedstawiamy podstawowy zestaw funkcji, które znajdą się w wersji MVP:
 
-## 1. Strona główna
+## 3.1 Strona główna
 
 - Wyświetlanie listy pojazdów dostępnych do sprzedaży w formie prostego katalogu.
 
@@ -114,7 +150,7 @@ MVP (Minimum Viable Product) dla projektu **Otosamochód** ma na celu dostarczen
 
 - Podstawowe filtrowanie według takich kryteriów jak marka, model, typ nadwozia, cena, rocznik.
 
-## 2. Rejestracja i logowanie użytkowników
+## 3.2 Rejestracja i logowanie użytkowników
 
 - Możliwość zakładania konta użytkownika (rejestracja przez e-mail i hasło).
 
@@ -122,7 +158,7 @@ MVP (Minimum Viable Product) dla projektu **Otosamochód** ma na celu dostarczen
 
 - Prosty panel użytkownika, umożliwiający przeglądanie swoich ogłoszeń.
 
-## 3. Dodawanie ogłoszeń
+## 3.3 Dodawanie ogłoszeń
 
 - Zarejestrowani użytkownicy będą mieli możliwość dodania nowego ogłoszenia sprzedaży pojazdu.
 
@@ -130,31 +166,31 @@ MVP (Minimum Viable Product) dla projektu **Otosamochód** ma na celu dostarczen
 
 - Podgląd oferty przed publikacją.
 
-## 4. Przeglądanie ogłoszeń
+## 3.4 Przeglądanie ogłoszeń
 
 - Lista ofert widoczna dla wszystkich użytkowników (zarejestrowanych i niezarejestrowanych).
 
 - Podstawowe informacje na stronie ogłoszenia: marka, model, cena, opis, zdjęcia, dane kontaktowe do sprzedawcy.
 
-## 5. Wyszukiwanie i filtrowanie
+## 3.5 Wyszukiwanie i filtrowanie
 
 - Funkcjonalność wyszukiwania pojazdów po kluczowych parametrach (np. marka, model, rocznik, lokalizacja).
 
 - Filtrowanie wyników wyszukiwania na podstawie ceny, typu nadwozia, rocznika, przebiegu i lokalizacji.
 
-## 6. Mapa lokalizacji pojazdów
+## 3.6 Mapa lokalizacji pojazdów
 
 - Prosta integracja z Google Maps, umożliwiająca użytkownikom zlokalizowanie pojazdów na mapie.
 
 - Wyświetlanie dostępnych ogłoszeń w promieniu wybranej lokalizacji.
 
-## 7. Kontakt ze sprzedawcą
+## 3.7 Kontakt ze sprzedawcą
 
 - Formularz kontaktowy na stronie ogłoszenia, umożliwiający wysyłanie zapytań bezpośrednio do sprzedawcy.
 
 - Powiadomienia e-mail o nowych wiadomościach od potencjalnych kupujących.
 
-## 8. Responsywność i szybkość
+## 3.8 Responsywność i szybkość
 
 - Aplikacja powinna być w pełni responsywna, działająca zarówno na urządzeniach mobilnych, jak i desktopach.
 
@@ -167,13 +203,13 @@ Rozwinięcie projektu o dodatkowe funkcje, takie jak oceny użytkowników, bardz
 </br>
 </br>
 
-## 4. Wymagania systemowe
+## 4. Wymagania systemowe 📋
 
-## Wymagania funkcjonalne
+## 4.1 Wymagania funkcjonalne
 
 Wymagania funkcjonalne określają konkretne funkcje, które aplikacja **Otosamochód** musi oferować użytkownikom, aby spełniała swoje podstawowe założenia.
 
-### 1. Rejestracja i logowanie użytkownika
+### 4.1.1 Rejestracja i logowanie użytkownika
 
 - Użytkownik musi mieć możliwość założenia konta poprzez formularz rejestracyjny, podając niezbędne dane (e-mail, hasło).
 
@@ -183,7 +219,7 @@ Wymagania funkcjonalne określają konkretne funkcje, które aplikacja **Otosamo
 
 - Po zalogowaniu użytkownik powinien mieć dostęp do swojego panelu użytkownika.
 
-### 2. Dodawanie i edytowanie ogłoszeń
+### 4.1.2 Dodawanie i edytowanie ogłoszeń
 
 - Zarejestrowany użytkownik musi mieć możliwość dodania ogłoszenia sprzedaży pojazdu poprzez formularz.
 
@@ -195,7 +231,7 @@ Wymagania funkcjonalne określają konkretne funkcje, które aplikacja **Otosamo
 
 - System musi oferować opcję usunięcia ogłoszenia przez jego właściciela.
 
-### 3. Przeglądanie ogłoszeń
+### 4.1.3 Przeglądanie ogłoszeń
 
 - Każdy użytkownik (zarówno zarejestrowany, jak i niezarejestrowany) musi mieć możliwość przeglądania dostępnych ogłoszeń.
 
@@ -203,35 +239,35 @@ Wymagania funkcjonalne określają konkretne funkcje, które aplikacja **Otosamo
 
 - Użytkownicy muszą mieć możliwość sortowania ogłoszeń według różnych kryteriów (np. data dodania, cena, lokalizacja).
 
-### 4. Wyszukiwanie i filtrowanie ogłoszeń
+### 4.1.4 Wyszukiwanie i filtrowanie ogłoszeń
 
 - System musi oferować wyszukiwanie ogłoszeń na podstawie słów kluczowych (np. marka, model).
 
 - Muszą być dostępne filtry, umożliwiające zawężenie wyników na podstawie takich parametrów jak: cena, rocznik, przebieg, lokalizacja, typ nadwozia.
 
-### 5. Lokalizacja pojazdów
+### 4.1.5 Lokalizacja pojazdów
 
 - Aplikacja musi być zintegrowana z Google Maps, umożliwiając użytkownikom przeglądanie lokalizacji pojazdów na mapie.
 
 - Użytkownik musi mieć możliwość wyszukiwania pojazdów w określonej odległości od podanej lokalizacji.
 
-### 6. Komunikacja między użytkownikami
+### 4.1.6 Komunikacja między użytkownikami
 
 - Użytkownicy muszą mieć możliwość skontaktowania się ze sprzedającym za pomocą wbudowanego formularza kontaktowego.
 
 - Sprzedawca powinien otrzymywać powiadomienia e-mail o nowych wiadomościach.
 
-### 7. Panel użytkownika
+### 4.1.7 Panel użytkownika
 
 - Zarejestrowani użytkownicy muszą mieć dostęp do swojego panelu użytkownika, w którym mogą zarządzać swoimi ogłoszeniami (dodawanie, edytowanie, usuwanie).
 
 - Użytkownicy muszą mieć dostęp do statystyk wyświetleń swoich ogłoszeń (ilość wyświetleń, ilość wiadomości).
 
-## Wymagania niefunkcjonalne
+## 4.2 Wymagania niefunkcjonalne
 
 Wymagania niefunkcjonalne odnoszą się do cech jakościowych aplikacji, takich jak wydajność, bezpieczeństwo, użyteczność i zgodność.
 
-### 1. Wydajność
+### 4.2.1 Wydajność
 
 - Czas ładowania strony głównej oraz wyników wyszukiwania nie powinien przekraczać 3 sekund na urządzeniach mobilnych i stacjonarnych.
 
@@ -239,7 +275,7 @@ Wymagania niefunkcjonalne odnoszą się do cech jakościowych aplikacji, takich 
 
 - Operacje związane z dodawaniem ogłoszeń muszą być wykonywane w czasie rzeczywistym (maksymalny czas przetwarzania: 2 sekundy).
 
-### 2. Bezpieczeństwo
+### 4.2.2 Bezpieczeństwo
 
 - Aplikacja musi być zgodna z przepisami RODO, zapewniając ochronę danych osobowych użytkowników.
 
@@ -247,7 +283,7 @@ Wymagania niefunkcjonalne odnoszą się do cech jakościowych aplikacji, takich 
 
 - Użytkownicy muszą być chronieni przed atakami typu SQL injection, XSS (Cross-Site Scripting) oraz innymi zagrożeniami bezpieczeństwa aplikacji.
 
-### 3. Użyteczność
+### 4.2.3 Użyteczność
 
 - Aplikacja musi być intuicyjna i łatwa w obsłudze, zarówno dla użytkowników prywatnych, jak i firm.
 
@@ -255,19 +291,19 @@ Wymagania niefunkcjonalne odnoszą się do cech jakościowych aplikacji, takich 
 
 - Interfejs użytkownika musi być prosty, z jasnym podziałem funkcji i narzędzi do zarządzania ogłoszeniami.
 
-### 4. Skalowalność
+### 4.2.4 Skalowalność
 
 - Aplikacja musi być skalowalna, aby mogła obsłużyć rosnącą liczbę użytkowników i ogłoszeń bez spadku wydajności.
 
 - System musi umożliwiać łatwą rozbudowę o nowe funkcje w przyszłości, takie jak integracje z zewnętrznymi serwisami czy dodatkowe funkcjonalności.
 
-### 5. Zgodność
+### 4.2.5 Zgodność
 
 - Aplikacja musi być zgodna z przeglądarkami internetowymi takimi jak Chrome, Firefox, Safari i Edge.
 
 - System musi działać poprawnie na różnych systemach operacyjnych (Windows, macOS, Android, iOS).
 
-### 6. Utrzymanie i aktualizacje
+### 4.2.6 Utrzymanie i monitorowanie
 
 - System musi być łatwy do utrzymania i aktualizacji, z możliwością wdrażania poprawek i nowych funkcji bez przerw w działaniu.
 
@@ -276,11 +312,13 @@ Wymagania niefunkcjonalne odnoszą się do cech jakościowych aplikacji, takich 
 </br>
 </br>
 
-## 5. Analiza funkcjonalna (Diagramy przypadków użycia)
+## 5. Analiza funkcjonalna (Diagramy przypadków użycia) 📊
 
 W tej sekcji przedstawione są diagramy przypadków użycia, które ilustrują interakcje między użytkownikami a systemem **Otosamochód**. Diagramy te obrazują, jak różne grupy użytkowników (np. osoby prywatne, firmy, sprzedawcy) wchodzą w interakcję z aplikacją, korzystając z jej głównych funkcji. Każdy diagram przedstawia konkretne przypadki użycia, wraz z opisem, jakie operacje są wykonywane i jakie role pełnią użytkownicy w systemie.
 
-## 1. Rejestracja i logowanie
+## 5.1 Diagram przypadków użycia
+
+## 5.1.1 Logowanie i rejestracja
 
 ![Logowanie i rejestracja](./images/5_functional_analysis/login_register.svg)
 
@@ -288,7 +326,7 @@ W tej sekcji przedstawione są diagramy przypadków użycia, które ilustrują i
 
 Ten diagram przedstawia proces interakcji między użytkownikami a systemem podczas rejestracji i logowania. Niezarejestrowany użytkownik może założyć konto lub zalogować się, jeśli już posiada dane dostępowe. System odpowiada za weryfikację wprowadzonych informacji, autoryzację użytkowników i zarządzanie sesjami. Istnieje również możliwość resetowania hasła przez użytkowników, co uruchamia proces weryfikacji e-maila.
 
-## 2. Dodawanie ogłoszenia sprzedaży samochodu
+## 5.1.2 Dodawanie ogłoszenia sprzedaży samochodu
 
 ![Dodawanie ogłoszenia](./images/5_functional_analysis/add_listing.svg)
 
@@ -296,7 +334,7 @@ Ten diagram przedstawia proces interakcji między użytkownikami a systemem podc
 
 Ten diagram pokazuje proces dodawania ogłoszenia przez użytkownika zarejestrowanego. Użytkownik wprowadza szczegóły pojazdu, takie jak marka, model, rocznik, cena oraz zdjęcia, a system zapisuje dane ogłoszenia. Użytkownik może również edytować istniejące ogłoszenia lub usuwać je, gdy stają się nieaktualne. System zarządza wszystkimi operacjami, w tym przechowywaniem danych ogłoszeń w bazie.
 
-## 3. Wyszukiwanie i filtrowanie ogłoszeń
+## 5.1.3 Wyszukiwanie i filtrowanie ogłoszeń
 
 ![Wyszukiwanie i filtrowanie](./images/5_functional_analysis/search_filter.svg)
 
@@ -304,7 +342,7 @@ Ten diagram pokazuje proces dodawania ogłoszenia przez użytkownika zarejestrow
 
 Diagram ten przedstawia proces wyszukiwania i filtrowania ogłoszeń na platformie. Zarówno użytkownicy zarejestrowani, jak i niezarejestrowani, mogą przeszukiwać bazę ogłoszeń według określonych kryteriów, takich jak marka, model, cena, lokalizacja itp. System odpowiada za przetwarzanie zapytań i zwracanie wyników zgodnych z preferencjami użytkownika.
 
-## 4. Przeglądanie ogłoszeń i mapa lokalizacji
+## 5.1.4 Przeglądanie ogłoszeń i mapa lokalizacji
 
 ![Przeglądanie ogłoszeń](./images/5_functional_analysis/view_listing.svg)
 
@@ -312,7 +350,7 @@ Diagram ten przedstawia proces wyszukiwania i filtrowania ogłoszeń na platform
 
 Ten diagram przedstawia proces przeglądania ogłoszeń oraz korzystania z mapy lokalizacji pojazdów. Użytkownicy mogą przeglądać szczegółowe informacje o pojazdach oraz wyświetlać ich lokalizację na mapie dzięki integracji z Google Maps. System obsługuje wyświetlanie danych z ogłoszeń oraz prezentuje lokalizacje pojazdów na mapie.
 
-## 5. Kontakt z użytkownikiem (sprzedawcą)
+## 5.1.5 Kontakt z użytkownikiem (sprzedawcą)
 
 ![Kontakt z użytkownikiem](./images/5_functional_analysis/contact_user.svg)
 
@@ -320,7 +358,7 @@ Ten diagram przedstawia proces przeglądania ogłoszeń oraz korzystania z mapy 
 
 Diagram ten przedstawia proces kontaktu między kupującym a sprzedawcą. Użytkownik może wysłać wiadomość do sprzedawcy za pośrednictwem formularza kontaktowego, a system przesyła wiadomość do sprzedawcy, który otrzymuje powiadomienie. Komunikacja między użytkownikami odbywa się w systemie, który dodatkowo wysyła powiadomienia e-mailowe do sprzedawcy.
 
-## 6. Zarządzanie kontem użytkownika
+## 5.1.6 Zarządzanie kontem użytkownika
 
 ![Zarządzanie kontem](./images/5_functional_analysis/manage_account.svg)
   
@@ -328,14 +366,14 @@ Diagram ten przedstawia proces kontaktu między kupującym a sprzedawcą. Użytk
 
 Ten diagram przedstawia proces zarządzania kontem użytkownika. Użytkownik zarejestrowany może edytować swoje dane profilowe (np. e-mail, imię i nazwisko) oraz zmieniać hasło. Ponadto użytkownik może zarządzać swoimi ogłoszeniami, przeglądać je, edytować lub usuwać. System przechowuje i aktualizuje wszystkie dane związane z kontem użytkownika.
 
-## Podsumowanie
+## 5.2 Podsumowanie
 
 Każdy z tych diagramów przypadków użycia prezentuje kluczowe interakcje między użytkownikami a systemem **Otosamochód**. Dzięki temu możliwe jest dokładne zrozumienie, jak różne funkcje aplikacji są realizowane i jakie operacje są obsługiwane przez system na poziomie funkcjonalnym. Sekcja ta stanowi integralną część dokumentacji, wyjaśniającą zachowanie systemu z perspektywy użytkownika.
 
 </br>
 </br>
 
-## 6. Architektura techniczna
+## 6. Architektura techniczna 🛠️
 
 W tej sekcji omówimy technologie oraz strukturę techniczną, które zostaną wykorzystane w projekcie **Otosamochód**, a także przedstawimy diagramy klas ilustrujące relacje między głównymi komponentami systemu.
 
@@ -376,28 +414,28 @@ W tej sekcji omówimy technologie oraz strukturę techniczną, które zostaną w
 
 Aby lepiej zrozumieć strukturę techniczną aplikacji, przedstawiamy diagramy klas, które ilustrują główne komponenty systemu oraz relacje między nimi.
 
-### 1. Relacja między User a Listing
+### 6.2.1. Relacja między User a Listing
 
 ![Diagram klas User i Listing](./images/6_technical_architecture/class/user_listing_relation.svg)
 
 **Opis diagramu**:  
 Ten diagram przedstawia relację między klasami **User** i **Listing**. Pokazuje, że jeden użytkownik może posiadać wiele ogłoszeń (relacja 1:N). Klasa **User** zawiera podstawowe informacje o użytkowniku, takie jak imię, nazwisko, email i hasło, oraz metody związane z zarządzaniem kontem. Klasa **Listing** reprezentuje ogłoszenie i zawiera informacje takie jak tytuł, opis, cena, data dodania, lokalizacja oraz zdjęcia.
 
-### 2. Relacja między Listing a Vehicle
+### 6.2.2. Relacja między Listing a Vehicle
 
 ![Diagram klas Listing i Vehicle](./images/6_technical_architecture/class/listing_vehicle_relation.svg)
 
 **Opis diagramu**:  
 Diagram pokazuje relację jeden do jednego między **Listing** a **Vehicle**, co oznacza, że każde ogłoszenie dotyczy jednego pojazdu. Klasa **Vehicle** zawiera szczegółowe dane techniczne pojazdu, takie jak marka, model, rocznik, przebieg, typ nadwozia i inne. Ta separacja pozwala na lepszą organizację danych i możliwość ponownego wykorzystania klasy **Vehicle** w przyszłości.
 
-### 3. Relacje User z Message jako nadawca i odbiorca
+### 6.2.3. Relacje User z Message jako nadawca i odbiorca
 
 ![Diagram klas User i Message](./images/6_technical_architecture/class/user_message_relation.svg)
 
 **Opis diagramu**:  
 Ten diagram ilustruje, że użytkownik może być zarówno nadawcą, jak i odbiorcą wiadomości. Klasa **Message** umożliwia komunikację między użytkownikami platformy. Zawiera treść wiadomości, datę wysłania oraz referencje do nadawcy i odbiorcy.
 
-### 4. Relacja między Message a Listing
+### 6.2.4. Relacja między Message a Listing
 
 ![Diagram klas Message i Listing](./images/6_technical_architecture/class/message_listing_relation.svg)
 
@@ -406,7 +444,7 @@ Diagram pokazuje, że wiadomość może być powiązana z konkretnym ogłoszenie
 
 ## 6.3 Diagramy sekwencji (Sequence Diagrams)
 
-### 1. Rejestracja nowego użytkownika
+### 6.3.1. Rejestracja nowego użytkownika
 
 ![Rejestracja użytkownika](./images/6_technical_architecture/sequence/register_new_user.svg)
 
@@ -428,7 +466,7 @@ Ten diagram sekwencji przedstawia proces rejestracji nowego użytkownika w aplik
      - Backend wysyła do UI informację o pomyślnej rejestracji.
      - UI wyświetla użytkownikowi potwierdzenie udanej rejestracji.
 
-### 2. Logowanie użytkownika
+### 6.3.2. Logowanie użytkownika
 
 ![Logowanie użytkownika](./images/6_technical_architecture/sequence/login.svg)
 
@@ -448,7 +486,7 @@ Ten diagram sekwencji przedstawia proces logowania użytkownika do aplikacji **O
      - Backend zwraca do UI komunikat o błędzie z informacją, że e-mail lub hasło są nieprawidłowe.
      - UI wyświetla użytkownikowi komunikat o błędzie.
 
-### 3. Dodawanie nowego ogłoszenia
+### 6.3.3. Dodawanie nowego ogłoszenia
 
 ![Dodawanie ogłoszenia](./images/6_technical_architecture/sequence/add_listing.svg)
 
@@ -470,7 +508,7 @@ Ten diagram sekwencji przedstawia proces dodawania nowego ogłoszenia przez uży
      - Backend zwraca do UI komunikat o błędach walidacji (np. brak wymaganych pól, niepoprawne formaty danych).
      - UI wyświetla użytkownikowi komunikat o błędach, umożliwiając poprawienie danych w formularzu.
 
-### 4. Wyszukiwanie i filtrowanie
+### 6.3.4. Wyszukiwanie i filtrowanie
 
 ![Wyszukiwanie i filtrowanie](./images/6_technical_architecture/sequence/search_filter_listing.svg)
 
@@ -487,7 +525,7 @@ Ten diagram sekwencji przedstawia proces wyszukiwania i filtrowania ogłoszeń p
 7. Backend przesyła wyniki do UI.
 8. Interfejs użytkownika (UI) wyświetla użytkownikowi listę znalezionych ogłoszeń.
 
-### 5. Kontakt ze sprzedawcą
+### 6.3.5. Kontakt ze sprzedawcą
 
 ![Kontakt ze sprzedawcą](./images/6_technical_architecture/sequence/seller_contact.svg)
 
@@ -505,7 +543,7 @@ Ten diagram sekwencji przedstawia proces kontaktu użytkownika ze sprzedawcą w 
 8. Backend zwraca do UI potwierdzenie pomyślnego wysłania wiadomości.
 9. UI wyświetla użytkownikowi potwierdzenie wysłania wiadomości do sprzedawcy.
 
-### 6. Edycja istniejącego ogłoszenia
+### 6.3.6. Edycja istniejącego ogłoszenia
 
 ![Edycja ogłoszenia](./images/6_technical_architecture/sequence/edit_listing.svg)
 
@@ -533,7 +571,7 @@ Ten diagram sekwencji przedstawia proces edycji istniejącego ogłoszenia przez 
       - Backend zwraca do UI komunikat o błędach walidacji (np. brak wymaganych pól, nieprawidłowe formaty danych).
       - UI wyświetla użytkownikowi komunikat o błędach, umożliwiając poprawienie danych w formularzu.
 
-### 7. Usuwanie ogłoszenia
+### 6.3.7. Usuwanie ogłoszenia
 
 ![Usuwanie ogłoszenia](./images/6_technical_architecture/sequence/delete_listing.svg)
 
@@ -552,7 +590,7 @@ Ten diagram sekwencji przedstawia proces usuwania istniejącego ogłoszenia prze
 9. Backend zwraca do UI informację o pomyślnym usunięciu ogłoszenia.
 10. UI wyświetla użytkownikowi potwierdzenie usunięcia ogłoszenia.
 
-### 8. Resetowanie hasła
+### 6.3.8. Resetowanie hasła
 
 ![Resetowanie hasła](./images/6_technical_architecture/sequence/password_reset.svg)
 
@@ -590,7 +628,7 @@ Ten diagram sekwencji przedstawia proces resetowania zapomnianego hasła przez u
       - Backend zwraca do UI komunikat o błędzie resetowania hasła.
       - UI wyświetla użytkownikowi komunikat o błędzie resetowania hasła, sugerując ponowne żądanie resetowania.
 
-### 9. Przeglądanie szczegółów ogłoszenia
+### 6.3.9. Przeglądanie szczegółów ogłoszenia
 
 ![Przeglądanie ogłoszenia](./images/6_technical_architecture/sequence/listing_details.svg)
 
